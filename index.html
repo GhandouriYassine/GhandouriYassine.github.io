@@ -66,18 +66,35 @@
     .btn:hover { opacity: 0.92; }
     .btn-outline { background: #ffffff; color: var(--accent); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--accent); }
+
+    /* Header avec Photo */
     header {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 26px;
       margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
+    .profile-pic {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--accent-light);
+    }
+    .header-info { flex: 1; min-width: 240px; }
     h1 { font-size: 1.8rem; color: var(--text); margin-bottom: 4px; }
     .subtitle { color: var(--accent); font-weight: 600; font-size: 1.02rem; margin-bottom: 10px; }
     .contact-bar { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; color: var(--muted); }
     .contact-bar a { color: var(--muted); text-decoration: none; }
     .contact-bar a:hover { color: var(--accent); text-decoration: underline; }
+
     section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -103,12 +120,12 @@
     ul { padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
     li { margin-bottom: 4px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; background: var(--bg); }
+    .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; }
     .card h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--text); }
     .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { background: #ffffff; color: var(--text); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
-    .link { display: inline-block; margin-top: 10px; font-size: 0.88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .link { display: inline-block; margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
     .link:hover { text-decoration: underline; }
     .page { display: none; }
     .page.active { display: block; }
@@ -134,12 +151,15 @@
     </nav>
 
     <header>
-      <h1>Yassine Ghandouri</h1>
-      <div class="subtitle">Technicien Spécialisé en Infrastructure Digitale — Option Réseaux</div>
-      <div class="contact-bar">
-        <span>Tél : <a href="tel:+212632043649">06 32 04 36 49</a></span>
-        <span>Email : <a href="mailto:keepyursmaile001@gmail.com">keepyursmaile001@gmail.com</a></span>
-        <span>Localisation : Laattaouia / Marrakech-Safi, Maroc</span>
+      <img src="photo.jpg" alt="Yassine Ghandouri" class="profile-pic" onerror="this.style.display='none'" />
+      <div class="header-info">
+        <h1>Yassine Ghandouri</h1>
+        <div class="subtitle">Technicien Spécialisé en Infrastructure Digitale — Option Réseaux</div>
+        <div class="contact-bar">
+          <span>Tél : <a href="tel:+212632043649">06 32 04 36 49</a></span>
+          <span>Email : <a href="mailto:keepyursmaile001@gmail.com">keepyursmaile001@gmail.com</a></span>
+          <span>Localisation : Laattaouia / Marrakech-Safi, Maroc</span>
+        </div>
       </div>
     </header>
 
@@ -160,9 +180,9 @@
           </div>
           <div class="item-sub">Infrastructure Digitale — Option Réseaux</div>
           <ul>
+            <li>Déploiement d'un portail captif (Captive Portal) avec gestion d'authentification et suivi de la consommation de bande passante par client via un dashboard Flask sécurisé.</li>
             <li>Conception et simulation d'architectures réseau sous Cisco Packet Tracer (VLAN, routage OSPF, BGP, DHCP, DNS, VoIP).</li>
-            <li>Déploiement et administration de serveurs Linux (Ubuntu/Debian) et Windows Server, sécurisation des accès (SSH).</li>
-            <li>Supervision réseau et diagnostic des pannes matérielles et logicielles (SNMP, Zabbix).</li>
+            <li>Déploiement et administration de serveurs Linux (Ubuntu/Debian) et Windows Server, sécurisation des accès (SSH) et supervision (SNMP, Zabbix).</li>
           </ul>
         </div>
 
@@ -208,31 +228,37 @@
         <h2>Compétences & Langues</h2>
         <div class="grid">
           <div class="card">
-            <h3>Réseaux & Systèmes</h3>
-            <div class="tags">
-              <span class="tag">TCP/IP & VLAN</span>
-              <span class="tag">OSPF / BGP</span>
-              <span class="tag">DHCP / DNS / VoIP</span>
-              <span class="tag">Cisco Packet Tracer</span>
-              <span class="tag">Linux (Ubuntu/Debian)</span>
-              <span class="tag">Windows Server</span>
-              <span class="tag">VMware / Proxmox</span>
-              <span class="tag">SSH / SNMP / Zabbix</span>
+            <div>
+              <h3>Réseaux & Systèmes</h3>
+              <div class="tags">
+                <span class="tag">TCP/IP & VLAN</span>
+                <span class="tag">OSPF / BGP</span>
+                <span class="tag">Captive Portal</span>
+                <span class="tag">DHCP / DNS / VoIP</span>
+                <span class="tag">Cisco Packet Tracer</span>
+                <span class="tag">Linux (Ubuntu/Debian)</span>
+                <span class="tag">Windows Server</span>
+                <span class="tag">VMware / Proxmox</span>
+                <span class="tag">SSH / SNMP / Zabbix</span>
+              </div>
             </div>
           </div>
           <div class="card">
-            <h3>Web, Digital & Langues</h3>
-            <div class="tags" style="margin-bottom: 12px;">
-              <span class="tag">HTML / CSS</span>
-              <span class="tag">Landing Pages</span>
-              <span class="tag">POD & Amazon KDP</span>
-              <span class="tag">Gestion Ads</span>
+            <div>
+              <h3>Web, Digital & Langues</h3>
+              <div class="tags" style="margin-bottom: 12px;">
+                <span class="tag">Python / Flask</span>
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">Landing Pages</span>
+                <span class="tag">POD & Amazon KDP</span>
+                <span class="tag">Gestion Ads</span>
+              </div>
+              <ul>
+                <li><strong>Arabe :</strong> Langue maternelle</li>
+                <li><strong>Français :</strong> Opérationnel (technique IT)</li>
+                <li><strong>Anglais :</strong> Technique (documentation IT)</li>
+              </ul>
             </div>
-            <ul>
-              <li><strong>Arabe :</strong> Langue maternelle</li>
-              <li><strong>Français :</strong> Opérationnel (technique IT)</li>
-              <li><strong>Anglais :</strong> Technique (documentation IT)</li>
-            </ul>
           </div>
         </div>
       </section>
@@ -246,37 +272,57 @@
         </p>
         <div class="grid">
           <div class="card">
-            <h3>Architecture Réseau Multi-Sites</h3>
-            <p>Simulation complète d'un réseau d'entreprise sous Cisco Packet Tracer avec segmentation VLAN, routage OSPF, DHCP/DNS et téléphonie IP (VoIP).</p>
-            <div class="tags">
-              <span class="tag">Cisco</span>
-              <span class="tag">VLAN</span>
-              <span class="tag">OSPF</span>
-              <span class="tag">VoIP</span>
+            <div>
+              <h3>Portail Captif & Dashboard de Suivi Réseau</h3>
+              <p>Mise en place d'un réseau Captive Portal sous Linux avec contrôle d'accès des clients, suivi en temps réel de la consommation de bande passante par utilisateur et interface d'administration web sécurisée développée en Python (Flask).</p>
+              <div class="tags">
+                <span class="tag">Captive Portal</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Python / Flask</span>
+                <span class="tag">Monitoring</span>
+              </div>
             </div>
             <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
           </div>
 
           <div class="card">
-            <h3>Déploiement Serveur & Supervision</h3>
-            <p>Configuration de machines virtuelles Linux (Ubuntu/Debian), hébergement web et mise en place d'un système de monitoring réseau.</p>
-            <div class="tags">
-              <span class="tag">Linux</span>
-              <span class="tag">Proxmox</span>
-              <span class="tag">SSH</span>
-              <span class="tag">Zabbix</span>
+            <div>
+              <h3>Architecture Réseau Multi-Sites</h3>
+              <p>Simulation complète d'un réseau d'entreprise sous Cisco Packet Tracer avec segmentation VLAN, routage OSPF, DHCP/DNS, sécurité des ports (Port Security) et téléphonie IP (VoIP).</p>
+              <div class="tags">
+                <span class="tag">Cisco</span>
+                <span class="tag">VLAN</span>
+                <span class="tag">OSPF</span>
+                <span class="tag">Port Security</span>
+              </div>
             </div>
             <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
           </div>
 
           <div class="card">
-            <h3>Landing Pages & E-commerce</h3>
-            <p>Conception de pages web responsives (HTML/CSS) orientées conversion, gestion de boutiques Print on Demand et publication sur Amazon KDP.</p>
-            <div class="tags">
-              <span class="tag">HTML / CSS</span>
-              <span class="tag">Landing Page</span>
-              <span class="tag">Amazon KDP</span>
-              <span class="tag">Ads</span>
+            <div>
+              <h3>Déploiement Serveur & Supervision</h3>
+              <p>Configuration de machines virtuelles Linux (Ubuntu/Debian), hébergement web et mise en place d'un système de monitoring réseau.</p>
+              <div class="tags">
+                <span class="tag">Linux</span>
+                <span class="tag">Proxmox</span>
+                <span class="tag">SSH</span>
+                <span class="tag">Zabbix</span>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Landing Pages & E-commerce</h3>
+              <p>Conception de pages web responsives (HTML/CSS) orientées conversion, gestion de boutiques Print on Demand et publication sur Amazon KDP.</p>
+              <div class="tags">
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">Landing Page</span>
+                <span class="tag">Amazon KDP</span>
+                <span class="tag">Ads</span>
+              </div>
             </div>
             <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
           </div>
