@@ -128,7 +128,7 @@
         <button class="tab-btn" onclick="showPage('projets', this)">Mes Projets</button>
       </div>
       <div class="nav-actions">
-        <a href="https://linkedin.com" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="btn btn-outline">LinkedIn</a>
         <a href="CV_Yassine_Ghandouri.pdf" download class="btn">Télécharger CV (PDF)</a>
       </div>
     </nav>
@@ -139,7 +139,7 @@
       <div class="contact-bar">
         <span>Tél : <a href="tel:+212632043649">06 32 04 36 49</a></span>
         <span>Email : <a href="mailto:keepyursmaile001@gmail.com">keepyursmaile001@gmail.com</a></span>
-        <span>Localisation : Maroc (Mobile)</span>
+        <span>Localisation : Laattaouia / Marrakech-Safi, Maroc</span>
       </div>
     </header>
 
@@ -185,7 +185,7 @@
         <div class="item">
           <div class="item-top">
             <span class="item-title">Technicien Spécialisé en Infrastructure Digitale — Option Réseaux</span>
-            <span class="item-date">OFPPT</span>
+            <span class="item-date">OFPPT (2025 – 2027)</span>
           </div>
           <div class="item-sub">Office de la Formation Professionnelle et de la Promotion du Travail</div>
         </div>
@@ -235,4 +235,67 @@
             </ul>
           </div>
         </div>
+      </section>
+    </div>
 
+    <div id="page-projets" class="page">
+      <section>
+        <h2>Mes Projets Réalisés</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 16px;">
+          Sélection de mes travaux pratiques en réseaux, administration systèmes et création web.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Architecture Réseau Multi-Sites</h3>
+            <p>Simulation complète d'un réseau d'entreprise sous Cisco Packet Tracer avec segmentation VLAN, routage OSPF, DHCP/DNS et téléphonie IP (VoIP).</p>
+            <div class="tags">
+              <span class="tag">Cisco</span>
+              <span class="tag">VLAN</span>
+              <span class="tag">OSPF</span>
+              <span class="tag">VoIP</span>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <h3>Déploiement Serveur & Supervision</h3>
+            <p>Configuration de machines virtuelles Linux (Ubuntu/Debian), hébergement web et mise en place d'un système de monitoring réseau.</p>
+            <div class="tags">
+              <span class="tag">Linux</span>
+              <span class="tag">Proxmox</span>
+              <span class="tag">SSH</span>
+              <span class="tag">Zabbix</span>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <h3>Landing Pages & E-commerce</h3>
+            <p>Conception de pages web responsives (HTML/CSS) orientées conversion, gestion de boutiques Print on Demand et publication sur Amazon KDP.</p>
+            <div class="tags">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">Landing Page</span>
+              <span class="tag">Amazon KDP</span>
+              <span class="tag">Ads</span>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 Yassine Ghandouri — <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" style="color: var(--accent); text-decoration: none;">LinkedIn</a>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(pageName, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
