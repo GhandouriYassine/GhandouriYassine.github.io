@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yassine Ghandouri | Portfolio & CV</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #1e3a8a;
+      --accent-light: #eff6ff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--text); }
+    .tab-btn.active { background: var(--accent-light); color: var(--accent); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: #ffffff; color: var(--accent); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* Header avec Photo */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .profile-pic {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--accent-light);
+    }
+    .header-info { flex: 1; min-width: 240px; }
+    h1 { font-size: 1.8rem; color: var(--text); margin-bottom: 4px; }
+    .subtitle { color: var(--accent); font-weight: 600; font-size: 1.02rem; margin-bottom: 10px; }
+    .contact-bar { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; color: var(--muted); }
+    .contact-bar a { color: var(--muted); text-decoration: none; }
+    .contact-bar a:hover { color: var(--accent); text-decoration: underline; }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.08rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .item { margin-bottom: 16px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+    .item-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .item-date { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+    .item-sub { font-size: 0.88rem; color: var(--muted); font-style: italic; margin-bottom: 6px; }
+    ul { padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+    li { margin-bottom: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #ffffff; color: var(--text); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+    .link { display: inline-block; margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .link:hover { text-decoration: underline; }
+    .page { display: none; }
+    .page.active { display: block; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 16px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      nav, .link { display: none !important; }
+      header, section, .card { border: none; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showPage('cv', this)">Mon CV</button>
+        <button class="tab-btn" onclick="showPage('projets', this)">Mes Projets</button>
+      </div>
+      <div class="nav-actions">
+        <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="CV_Yassine_Ghandouri.pdf" download class="btn">Télécharger CV (PDF)</a>
+      </div>
+    </nav>
+
+    <header>
+      <img src="photo.jpg" alt="Yassine Ghandouri" class="profile-pic" onerror="this.style.display='none'" />
+      <div class="header-info">
+        <h1>Yassine Ghandouri</h1>
+        <div class="subtitle">Technicien Spécialisé en Infrastructure Digitale — Option Réseaux</div>
+        <div class="contact-bar">
+          <span>Tél : <a href="tel:+212632043649">06 32 04 36 49</a></span>
+          <span>Email : <a href="mailto:keepyursmaile001@gmail.com">keepyursmaile001@gmail.com</a></span>
+          <span>Localisation : Laattaouia / Marrakech-Safi, Maroc</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="page-cv" class="page active">
+      <section>
+        <h2>Profil Professionnel</h2>
+        <p style="color: var(--muted); font-size: 0.94rem;">
+          Technicien en Infrastructure Digitale spécialisé dans l'administration des réseaux et systèmes (OFPPT), complété par une expérience pratique dans le domaine du digital, de l'e-commerce (POD, Amazon KDP) et de la création de pages web. Rigoureux, autonome et motivé à contribuer à la performance et à la sécurité des systèmes d'information.
+        </p>
+      </section>
+
+      <section>
+        <h2>Expériences & Projets Techniques</h2>
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">Projets Pratiques en Administration Réseaux & Systèmes</span>
+            <span class="item-date">Cadre Formation IT</span>
+          </div>
+          <div class="item-sub">Infrastructure Digitale — Option Réseaux</div>
+          <ul>
+            <li>Déploiement d'un portail captif (Captive Portal) avec gestion d'authentification et suivi de la consommation de bande passante par client via un dashboard Flask sécurisé.</li>
+            <li>Conception et simulation d'architectures réseau sous Cisco Packet Tracer (VLAN, routage OSPF, BGP, DHCP, DNS, VoIP).</li>
+            <li>Déploiement et administration de serveurs Linux (Ubuntu/Debian) et Windows Server, sécurisation des accès (SSH) et supervision (SNMP, Zabbix).</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">Activité Indépendante (Freelance) — E-commerce & Marketing Digital</span>
+            <span class="item-date">Expérience Digitale</span>
+          </div>
+          <div class="item-sub">Print on Demand (POD), Amazon KDP & Web</div>
+          <ul>
+            <li>Création, conception graphique et publication sur des plateformes internationales (Amazon KDP, Print on Demand).</li>
+            <li>Conception et mise en ligne de landing pages optimisées pour la conversion.</li>
+            <li>Lancement, suivi et optimisation de campagnes publicitaires en ligne (Ads).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Formation & Diplômes</h2>
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">Technicien Spécialisé en Infrastructure Digitale — Option Réseaux</span>
+            <span class="item-date">OFPPT (2025 – 2027)</span>
+          </div>
+          <div class="item-sub">Office de la Formation Professionnelle et de la Promotion du Travail</div>
+        </div>
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">Études Universitaires en Sciences Économiques (Niveau Bac +1)</span>
+            <span class="item-date">2018 – 2021</span>
+          </div>
+          <div class="item-sub">Faculté des Sciences Juridiques, Économiques et Sociales</div>
+        </div>
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">Baccalauréat Sciences de la Vie et de la Terre (SVT)</span>
+            <span class="item-date">2017 – 2018</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Compétences & Langues</h2>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <h3>Réseaux & Systèmes</h3>
+              <div class="tags">
+                <span class="tag">TCP/IP & VLAN</span>
+                <span class="tag">OSPF / BGP</span>
+                <span class="tag">Captive Portal</span>
+                <span class="tag">DHCP / DNS / VoIP</span>
+                <span class="tag">Cisco Packet Tracer</span>
+                <span class="tag">Linux (Ubuntu/Debian)</span>
+                <span class="tag">Windows Server</span>
+                <span class="tag">VMware / Proxmox</span>
+                <span class="tag">SSH / SNMP / Zabbix</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Web, Digital & Langues</h3>
+              <div class="tags" style="margin-bottom: 12px;">
+                <span class="tag">Python / Flask</span>
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">Landing Pages</span>
+                <span class="tag">POD & Amazon KDP</span>
+                <span class="tag">Gestion Ads</span>
+              </div>
+              <ul>
+                <li><strong>Arabe :</strong> Langue maternelle</li>
+                <li><strong>Français :</strong> Opérationnel (technique IT)</li>
+                <li><strong>Anglais :</strong> Technique (documentation IT)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="page-projets" class="page">
+      <section>
+        <h2>Mes Projets Réalisés</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 16px;">
+          Sélection de mes travaux pratiques en réseaux, administration systèmes et création web.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div>
+              <h3>Portail Captif & Dashboard de Suivi Réseau</h3>
+              <p>Mise en place d'un réseau Captive Portal sous Linux avec contrôle d'accès des clients, suivi en temps réel de la consommation de bande passante par utilisateur et interface d'administration web sécurisée développée en Python (Flask).</p>
+              <div class="tags">
+                <span class="tag">Captive Portal</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Python / Flask</span>
+                <span class="tag">Monitoring</span>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Architecture Réseau Multi-Sites</h3>
+              <p>Simulation complète d'un réseau d'entreprise sous Cisco Packet Tracer avec segmentation VLAN, routage OSPF, DHCP/DNS, sécurité des ports (Port Security) et téléphonie IP (VoIP).</p>
+              <div class="tags">
+                <span class="tag">Cisco</span>
+                <span class="tag">VLAN</span>
+                <span class="tag">OSPF</span>
+                <span class="tag">Port Security</span>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Déploiement Serveur & Supervision</h3>
+              <p>Configuration de machines virtuelles Linux (Ubuntu/Debian), hébergement web et mise en place d'un système de monitoring réseau.</p>
+              <div class="tags">
+                <span class="tag">Linux</span>
+                <span class="tag">Proxmox</span>
+                <span class="tag">SSH</span>
+                <span class="tag">Zabbix</span>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Landing Pages & E-commerce</h3>
+              <p>Conception de pages web responsives (HTML/CSS) orientées conversion, gestion de boutiques Print on Demand et publication sur Amazon KDP.</p>
+              <div class="tags">
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">Landing Page</span>
+                <span class="tag">Amazon KDP</span>
+                <span class="tag">Ads</span>
+              </div>
+            </div>
+            <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" class="link">Voir sur LinkedIn →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 Yassine Ghandouri — <a href="https://www.linkedin.com/in/yassine-ghandouri-0b3803197/" target="_blank" style="color: var(--accent); text-decoration: none;">LinkedIn</a>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(pageName, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
